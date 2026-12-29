@@ -281,7 +281,7 @@ function draw(t){ setup(HH()+.6); const g=ctx.createLinearGradient(0,0,0,H); g.a
   const m=r?r.m:{x:L.drop,y:HH()+.2,spin:0}; if(!mz&&!(r&&r.end&&m.over)){ ctx.save(); ctx.translate(X(m.x),Y(m.y)); const q=ctx.createRadialGradient(-U*.12,-U*.14,U*.04,0,0,U*MR); q.addColorStop(0,'#fff'); q.addColorStop(.35,'#ff7a90'); q.addColorStop(1,'#c81e4a'); ctx.fillStyle=q; ctx.beginPath(); ctx.arc(0,0,U*MR,0,7); ctx.fill(); ctx.rotate(m.spin); ctx.strokeStyle='rgba(255,255,255,.7)'; ctx.lineWidth=U*.07; ctx.beginPath(); ctx.arc(0,0,U*.2,0,2); ctx.stroke(); ctx.restore(); }
   if(r&&r.end&&m.boom) big('BOOM!','#ff5a4d'); if(r&&r.win) big('EVERY STAR!','#ffd23f'); particles(); }
 
-/* ---------- turning it in: the same Google Form as the other drills (code, completed, drill). Drill is always just the name, so the sheet keeps one Star Slide column; the solved levels go in Completed ---------- */
+/* ---------- turning it in: the same Google Form as the other drills (code, completed, drill). Drill is always just the name, so the sheet keeps one Star Slide column; Completed must be a plain number (how many levels are solved), because the sheet multiplies it ---------- */
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLScLjdoG75r1XORoNx4v6u-1TEzXcuQoJqQIvbbEmD_QlFFzmA/formResponse', DRILL_NAME='pytheo', CODE_KEY='studyguide3-student-code';
 try{ TI.code=localStorage.getItem(CODE_KEY)||''; }catch(e){}
 const saveCode=()=>{ try{ localStorage.setItem(CODE_KEY,TI.code); }catch(e){} }, escH=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -299,7 +299,7 @@ function drawTurnIn(){ let m=$('#tiModal'); if(!m){ m=document.createElement('di
   $('#tiGrid').onclick=e=>{ const b=e.target.closest('button'); if(b&&!S.run){ closeTurnIn(); if(+b.dataset.l!==lv) load(+b.dataset.l); } };
   $('#tiCode').oninput=e=>{ const v=e.target.value.replace(/\s+/g,''); if(v!==e.target.value) e.target.value=v; TI.code=v; saveCode(); };
   $('#tiFrame').addEventListener('load',()=>{ if(!TI.sending) return; TI.sending=false; TI.sent=TI.pending; TI.note='<b>Turned in. Your teacher has your results.</b>'; drawTurnIn(); });
-  $('#tiForm').onsubmit=e=>{ if(TI.sending){ e.preventDefault(); return; } if(navigator.onLine===false){ e.preventDefault(); $('#tiNote').textContent='You’re not connected to the internet. Connect, then try again.'; return; } TI.code=$('#tiCode').value.trim().toUpperCase(); saveCode(); $('#tiFCode').value=TI.code; $('#tiFScore').value=TI.pending=report(); $('#tiFDrill').value=DRILL_NAME; TI.sending=true; $('#tiNote').textContent='Sending…'; };
+  $('#tiForm').onsubmit=e=>{ if(TI.sending){ e.preventDefault(); return; } if(navigator.onLine===false){ e.preventDefault(); $('#tiNote').textContent='You’re not connected to the internet. Connect, then try again.'; return; } TI.code=$('#tiCode').value.trim().toUpperCase(); saveCode(); $('#tiFCode').value=TI.code; $('#tiFScore').value=String(done.size); TI.pending=report(); $('#tiFDrill').value=DRILL_NAME; TI.sending=true; $('#tiNote').textContent='Sending…'; };
   $('#tiBack').onclick=closeTurnIn; m.onclick=e=>{ if(e.target===m) closeTurnIn(); };
   setTimeout(()=>{ const x=form?(TI.code?$('#tiSubmit'):$('#tiCode')):$('#tiBack'); if(x) x.focus(); },50); }
 $('#turn').onclick=openTurnIn;
